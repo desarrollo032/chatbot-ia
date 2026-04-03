@@ -12,6 +12,7 @@ export interface ChatBody {
   messages: Message[];
   key: string;
   prompt: string;
+  pluginId?: string;
 }
 
 export interface Conversation {
