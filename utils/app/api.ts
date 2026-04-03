@@ -9,5 +9,9 @@ export const getEndpoint = (plugin: Plugin | null) => {
     return 'api/google';
   }
 
+  if (plugin.id === PluginID.AI_SKILLS) {
+    return 'api/skills';
+  }
+
   return 'api/chat';
 };

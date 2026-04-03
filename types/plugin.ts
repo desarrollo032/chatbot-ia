@@ -13,10 +13,12 @@ export interface PluginKey {
 
 export enum PluginID {
   GOOGLE_SEARCH = 'google-search',
+  AI_SKILLS = 'ai-skills',
 }
 
 export enum PluginName {
   GOOGLE_SEARCH = 'Google Search',
+  AI_SKILLS = 'AI Skills',
 }
 
 export const Plugins: Record<PluginID, Plugin> = {
@@ -33,6 +35,12 @@ export const Plugins: Record<PluginID, Plugin> = {
         value: '',
       },
     ],
+  },
+
+  [PluginID.AI_SKILLS]: {
+    id: PluginID.AI_SKILLS,
+    name: PluginName.AI_SKILLS,
+    requiredKeys: [],
   },
 };
 

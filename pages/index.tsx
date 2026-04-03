@@ -13,7 +13,7 @@ import {
   OpenAIModels,
   fallbackModelID,
 } from '@/types/openai';
-import { Plugin, PluginKey } from '@/types/plugin';
+import { Plugin, PluginID, PluginKey } from '@/types/plugin';
 import { Prompt } from '@/types/prompt';
 import { getEndpoint } from '@/utils/app/api';
 import {
@@ -120,17 +120,23 @@ const Home: React.FC<HomeProps> = ({
       const endpoint = getEndpoint(plugin);
       let body;
 
-      if (!plugin) {
+      if (!plugin || plugin.id === PluginID.AI_SKILLS) {
         body = JSON.stringify(chatBody);
-      } else {
+      } else if (plugin.id === PluginID.GOOGLE_SEARCH) {
         body = JSON.stringify({
           ...chatBody,
+          pluginId: plugin.id,
           googleAPIKey: pluginKeys
             .find((key) => key.pluginId === 'google-search')
             ?.requiredKeys.find((key) => key.key === 'GOOGLE_API_KEY')?.value,
           googleCSEId: pluginKeys
             .find((key) => key.pluginId === 'google-search')
             ?.requiredKeys.find((key) => key.key === 'GOOGLE_CSE_ID')?.value,
+        });
+      } else {
+        body = JSON.stringify({
+          ...chatBody,
+          pluginId: plugin.id,
         });
       }
 
@@ -159,7 +165,7 @@ const Home: React.FC<HomeProps> = ({
         return;
       }
 
-      if (!plugin) {
+      if (!plugin || plugin.id === PluginID.AI_SKILLS) {
         if (updatedConversation.messages.length === 1) {
           const { content } = message;
           const customName =
